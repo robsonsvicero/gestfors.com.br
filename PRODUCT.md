@@ -19,8 +19,9 @@ whether it is available, in testing, or in development.
 
 ## Operating Context
 
-The site is a Portuguese-language product portfolio. Visitors can open a
-dedicated page for each application and view desktop and mobile product screens.
+The site is a Portuguese-language product portfolio. Visitors can browse the
+catalog at `/produtos`, use the header submenu to open a product page, and view
+desktop and mobile product screens.
 
 ## Capabilities and Constraints
 

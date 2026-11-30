@@ -2,7 +2,7 @@ import { FileText, Mail, Shield } from 'lucide-react'
 
 const navigationLinks = [
   { label: 'Início', href: '/#inicio' },
-  { label: 'Produtos', href: '/#section3' },
+  { label: 'Produtos', href: '/produtos' },
   { label: 'Sobre', href: '/#section4' },
   { label: 'Contato', href: '/#contato' },
 ]

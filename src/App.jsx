@@ -23,6 +23,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import TermsOfUse from './pages/TermsOfUse.jsx';
 import Maeztro from './pages/Maeztro.jsx';
 import ProductDetailPage from './pages/ProductDetailPage.jsx';
+import Products from './pages/Products.jsx';
 
 const productPageKeys = {
   '/agenda-vitta': 'agendaVitta',
@@ -40,6 +41,10 @@ export default function App() {
 
   if (pathname === '/termos') {
     return <TermsOfUse />;
+  }
+
+  if (pathname === '/produtos') {
+    return <Products />;
   }
 
   if (pathname === '/maeztro') {

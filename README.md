@@ -2,9 +2,10 @@
 
 ## Páginas dos produtos
 
-As páginas públicas dos produtos estão disponíveis em `/maeztro`, `/agenda-vitta`,
-`/ankor-gestao`, `/checklead` e `/zelo`. As páginas compartilham o layout em
-`src/pages/ProductDetailPage.jsx`.
+A página de catálogo está em `/produtos`; cada produto também tem sua página:
+`/maeztro`, `/agenda-vitta`, `/ankor-gestao`, `/checklead` e `/zelo`. O menu
+Produtos do header abre os links para cada projeto. As páginas de produto
+compartilham o layout em `src/pages/ProductDetailPage.jsx`.
 
 Os screenshots desktop/mobile são servidos de `public/assets`:
 

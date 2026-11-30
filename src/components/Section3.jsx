@@ -77,7 +77,9 @@ function ProductHighlights({ items }) {
   )
 }
 
-export default function Section3() {
+export default function Section3({ standalone = false }) {
+  const Heading = standalone ? 'h1' : 'h2'
+
   return (
     <section id="section3" className="relative overflow-hidden bg-[#070a14] px-8 pb-24 pt-16" aria-labelledby="section3-title">
       <div className="pointer-events-none absolute right-[-180px] top-[170px] h-[420px] w-[380px] rounded-full bg-[#285cff]/20 blur-[110px]" />
@@ -89,11 +91,11 @@ export default function Section3() {
             <span className="h-1.5 w-1.5 rounded-full bg-[#3d7dff] shadow-[0_0_7px_#3d7dff]" />
             PORTFÓLIO DE MICRO-SAAS
           </div>
-          <h2 id="section3-title" className="mt-5 max-w-[430px] text-[2.4rem] font-bold leading-[1.06] tracking-[-0.04em] text-[#eef1ff] sm:text-[2.8rem]">
+          <Heading id="section3-title" className="mt-5 max-w-[430px] text-[2.4rem] font-bold leading-[1.06] tracking-[-0.04em] text-[#eef1ff] sm:text-[2.8rem]">
             Produtos que resolvem
             <br />
             <span className="text-gradient-kinetic">problemas reais.</span>
-          </h2>
+          </Heading>
           <p className="mt-5 max-w-[570px] text-[0.95rem] leading-[1.55] text-[#9aa8c1]">
             Cada produto nasce para atender uma necessidade específica, com tecnologia, experiência de uso e modelo de negócio pensados desde o início.
           </p>
