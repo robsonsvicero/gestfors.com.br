@@ -1,29 +1,41 @@
-import { ArrowRight, LockKeyhole } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 
 const secondaryProducts = [
   {
     number: '#02',
-    status: 'EM DESENVOLVIMENTO',
-    title: 'AgendaVitta',
-    subtitle: 'Agenda para dentistas e clínicas odontológicas.',
-    description: 'Uma solução que organiza sua operação e facilita a gestão dos atendimentos com confirmações automáticas e redução de faltas.',
-    type: 'schedule',
+    status: 'NÃO COMERCIALIZADO',
+    title: 'Agenda Vitta',
+    href: '/agenda-vitta',
+    subtitle: 'Agendamento para clínicas e profissionais.',
+    description: 'Aplicação criada para complementar sites odontológicos desenvolvidos por Robson Svicero (Agência de Sites). Não é comercializada como produto independente.',
+    highlights: ['Agenda de atendimentos', 'Painel para clínicas'],
   },
   {
     number: '#03',
-    status: 'EM DESENVOLVIMENTO',
-    title: 'Saúde Digital',
-    subtitle: 'Infraestrutura e prontuário inteligente.',
-    description: 'Ecossistemas integrados para profissionais de saúde independentes, com prontuário dinâmico, teleconsulta e conformidade rigorosa.',
-    type: 'health',
+    status: 'EM TESTES',
+    title: 'ANKOR Gestão',
+    href: '/ankor-gestao',
+    subtitle: 'Gestão prática para MEIs.',
+    description: 'Organize clientes, contas a pagar e receber, propostas comerciais e contratos em um só lugar.',
+    highlights: ['Clientes e financeiro', 'Propostas e contratos em PDF'],
   },
   {
     number: '#04',
+    status: 'EM TESTES',
+    title: 'CheckLead',
+    href: '/checklead',
+    subtitle: 'Gestão e recuperação de leads.',
+    description: 'Ajuda autônomos e MEIs a acompanhar oportunidades, identificar contatos sem retorno e organizar os próximos passos.',
+    highlights: ['Acompanhamento de leads', 'Alertas de follow-up'],
+  },
+  {
+    number: '#05',
     status: 'EM DESENVOLVIMENTO',
-    title: 'Micro-SaaS para MEIs',
-    subtitle: 'Gestão fiscal e financeira simplificada.',
-    description: 'Gestão fiscal e um sólido simplificado de notas e guias direcionado para microempreendedores individuais focados em prestação de serviços.',
-    type: 'finance',
+    title: 'Zelo',
+    href: '/zelo',
+    subtitle: 'Cuidados de saúde organizados em família.',
+    description: 'Ajuda filhos e cuidadores a administrar consultas e exames de pessoas idosas. O app está recebendo novas funcionalidades.',
+    highlights: ['Organização de consultas', 'Acompanhamento de exames'],
   },
 ]
 
@@ -40,39 +52,29 @@ function DashboardMockup() {
   return (
     <div className="rounded-lg border border-[#1c2742] bg-[#080d1b] p-3 shadow-[0_14px_35px_rgba(0,0,0,0.35)]">
       <div className="flex items-center justify-between border-b border-white/[0.07] pb-2 text-[7px] text-[#7c89a3]">
-        <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#e34d63]" /><span className="h-1.5 w-1.5 rounded-full bg-[#d4a12c]" /><span className="h-1.5 w-1.5 rounded-full bg-[#27d8a3]" /> maeztro.app/dashboard</span>
-        <span className="rounded bg-[#063c36] px-1.5 py-0.5 text-[#27d8a3]">Produção Ativa</span>
+        <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#e34d63]" /><span className="h-1.5 w-1.5 rounded-full bg-[#d4a12c]" /><span className="h-1.5 w-1.5 rounded-full bg-[#27d8a3]" /> MAEZTRO Gestão</span>
+        <span className="rounded bg-[#063c36] px-1.5 py-0.5 text-[#27d8a3]">Produto disponível</span>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <div className="rounded bg-[#11182c] p-2"><p className="text-[7px] text-[#7d8ba4]">Alunos Ativos</p><p className="mt-1 text-sm font-semibold text-white">124</p><span className="text-[7px] text-[#27d8a3]">+12 este mês</span></div>
-        <div className="rounded bg-[#11182c] p-2"><p className="text-[7px] text-[#7d8ba4]">Mensalidade</p><p className="mt-1 text-sm font-semibold text-white">98.2%</p><span className="text-[7px] text-[#27d8a3]">Recebido em dia</span></div>
-      </div>
-      <div className="mt-2 flex items-center justify-between text-[7px] font-semibold tracking-wide text-[#8d9ab1]"><span>AULAS DO DIA</span><span>SITUAÇÃO</span></div>
-      <div className="mt-1 space-y-1.5">
-        {['Piano Clássico', 'Teoria & Solfejo', 'Violão Erudito'].map((lesson, index) => (
-          <div key={lesson} className="flex items-center justify-between rounded bg-[#11182c] px-2 py-1.5 text-[7px]"><span className="flex items-center gap-2 text-[#dce3f6]"><span className={`flex h-4 w-4 items-center justify-center rounded bg-[#172e70] text-[#3d7dff]`}>{index + 1}</span>{lesson}</span><span className="text-[#27d8a3]">Confirmado</span></div>
+        {['Alunos', 'Aulas', 'Agenda', 'Interessados'].map((area) => (
+          <div key={area} className="rounded bg-[#11182c] p-2 text-[8px] font-medium text-[#dce3f6]">{area}</div>
         ))}
       </div>
     </div>
   )
 }
 
-function ScheduleWidget() {
-  return <div className="mt-5 rounded bg-[#080d1b] p-2.5 text-[7px]"><div className="flex justify-between text-[#8996ac]"><span>SLOT DISPONÍVEL</span><span className="text-[#3d7dff]">VER AGENDA</span></div><div className="mt-2 space-y-1.5"><div className="flex justify-between border-b border-white/[0.06] pb-1 text-[#dce3f6]"><span>09:30 &nbsp; Profilaxia &amp; Raspagem</span><span className="text-[#27d8a3]">Confirmado</span></div><div className="flex justify-between border-b border-white/[0.06] pb-1 text-[#dce3f6]"><span>10:30 &nbsp; Avaliação Ortodôntica</span><span className="text-[#27d8a3]">Confirmado</span></div><div className="flex justify-between text-[#dce3f6]"><span>14:30 &nbsp; Restauração de Anterior</span><span className="text-[#8490a8]">Disponível</span></div></div></div>
-}
-
-function HealthWidget() {
-  return <div className="mt-5 rounded bg-[#080d1b] p-2.5 text-[7px]"><div className="flex justify-between text-[#8996ac]"><span>EXPERIÊNCIA DO PACIENTE</span><span className="text-[#27d8a3]">+42% RETENÇÃO</span></div><div className="mt-3 flex items-center gap-1"><span className="h-1.5 w-[37%] rounded-full bg-[#3d7dff]" /><span className="h-1.5 w-[27%] rounded-full bg-[#913cff]" /><span className="h-1.5 w-[22%] rounded-full bg-[#27d8a3]" /></div><div className="mt-2 flex justify-between text-[#8490a8]"><span>Prontuário</span><span>Teleconsulta</span><span>Prescrição</span></div></div>
-}
-
-function FinanceWidget() {
-  return <div className="mt-5 rounded bg-[#080d1b] p-2.5 text-[7px]"><div className="flex justify-between text-[#8996ac]"><span>FLUXO ANUAL MEI</span><span className="text-[#27d8a3]">91.2% UTILIZADO</span></div><div className="mt-3 h-1.5 rounded-full bg-[#202940]"><div className="h-full w-[72%] rounded-full bg-gradient-to-r from-[#3d7dff] to-[#27d8a3]" /></div><div className="mt-2 flex justify-between text-[#8490a8]"><span>Guias Mensais em dia</span><span>12 de 12</span></div></div>
-}
-
-function ProductWidget({ type }) {
-  if (type === 'schedule') return <ScheduleWidget />
-  if (type === 'health') return <HealthWidget />
-  return <FinanceWidget />
+function ProductHighlights({ items }) {
+  return (
+    <ul className="mt-5 space-y-2 rounded-lg bg-[#080d1b] p-3 text-[10px] text-[#c0cbe0]">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-2">
+          <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#27d8a3]" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 export default function Section3() {
@@ -101,21 +103,24 @@ export default function Section3() {
           <div className="flex min-h-[275px] flex-col p-6 sm:p-8">
             <div className="flex items-center gap-3"><ProductStatus active>DISPONÍVEL</ProductStatus><span className="font-mono text-[8px] text-[#8793ad]">PRODUTO #01 • FLAGSHIP</span></div>
             <h3 className="mt-5 text-2xl font-bold text-[#edf0ff]">MAEZTRO Gestão</h3>
-            <p className="mt-1 text-xs font-medium text-[#b7c4e8]">Gestão para professores de música.</p>
-            <p className="mt-3 max-w-[420px] text-xs leading-[1.6] text-[#95a2bc]">Uma plataforma criada para simplificar a organização da rotina profissional de professores de música. Centralize alunos, controle horários de aula, mensalidades e acompanhamento didático em uma experiência fluida e sem atritos.</p>
-            <div className="mt-auto flex items-center gap-3 pt-5"><a href="/maeztro" className="inline-flex h-9 items-center gap-2 rounded-lg bg-gradient-to-r from-[#329dff] to-[#6734f5] px-4 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(47,107,255,0.35)]"><span>Conhecer MAEZTRO</span><ArrowRight className="h-3 w-3" /></a><span className="text-[8px] font-mono text-[#8490a8]"><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#27d8a3]" />Versão Web &amp; Mobile</span></div>
+            <p className="mt-1 text-xs font-medium text-[#b7c4e8]">Gestão para professores e escolas de música.</p>
+            <p className="mt-3 max-w-[420px] text-xs leading-[1.6] text-[#95a2bc]">Organize alunos, aulas, horários e contatos interessados em um só lugar, com ferramentas pensadas para a rotina de quem ensina música.</p>
+            <div className="mt-auto flex items-center gap-3 pt-5"><a href="/maeztro" className="inline-flex h-9 items-center gap-2 rounded-lg bg-gradient-to-r from-[#329dff] to-[#6734f5] px-4 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(47,107,255,0.35)]"><span>Conhecer MAEZTRO</span><ArrowRight className="h-3 w-3" /></a><span className="text-[8px] font-mono text-[#8490a8]"><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#27d8a3]" />Disponível</span></div>
           </div>
           <div className="flex items-center p-6 sm:p-8"><DashboardMockup /></div>
         </article>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {secondaryProducts.map((product) => (
             <article key={product.number} className="flex min-h-[245px] flex-col rounded-xl border border-[#242d4b] bg-[#101426] p-5">
               <div className="flex items-center justify-between"><ProductStatus>{product.status}</ProductStatus><span className="font-mono text-[8px] text-[#8490a8]">{product.number}</span></div>
-              <h3 className="mt-5 text-sm font-semibold text-[#edf0ff]">{product.title}</h3>
-              <p className="mt-1 text-[9px] font-medium text-[#b7c4e8]">{product.subtitle}</p>
-              <p className="mt-2 text-[9px] leading-[1.6] text-[#95a2bc]">{product.description}</p>
-              <div className="mt-auto"><ProductWidget type={product.type} /><button type="button" className="mt-4 inline-flex h-7 items-center rounded border border-[#27314d] bg-[#151c30] px-3 text-[8px] text-[#a5b1c8]">Em breve</button><LockKeyhole className="float-right mt-5 h-3 w-3 text-[#8490a8]" /></div>
+              <h3 className="mt-5 text-base font-semibold text-[#edf0ff]">{product.title}</h3>
+              <p className="mt-1 text-xs font-medium text-[#b7c4e8]">{product.subtitle}</p>
+              <p className="mt-2 text-xs leading-[1.6] text-[#95a2bc]">{product.description}</p>
+              <div className="mt-auto"><ProductHighlights items={product.highlights} /></div>
+              <a href={product.href} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#b6c9ff] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
+                Conhecer {product.title}<ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </article>
           ))}
         </div>

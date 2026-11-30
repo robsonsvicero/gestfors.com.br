@@ -1,5 +1,6 @@
 import React from 'react';
 import { 
+  ArrowRight,
   Terminal, 
   Layers, 
   ShieldCheck, 
@@ -21,18 +22,33 @@ import Footer from './components/Footer.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import TermsOfUse from './pages/TermsOfUse.jsx';
 import Maeztro from './pages/Maeztro.jsx';
+import ProductDetailPage from './pages/ProductDetailPage.jsx';
+
+const productPageKeys = {
+  '/agenda-vitta': 'agendaVitta',
+  '/ankor-gestao': 'ankor',
+  '/checklead': 'checklead',
+  '/zelo': 'zelo',
+};
 
 export default function App() {
-  if (window.location.pathname === '/privacidade') {
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if (pathname === '/privacidade') {
     return <PrivacyPolicy />;
   }
 
-  if (window.location.pathname === '/termos') {
+  if (pathname === '/termos') {
     return <TermsOfUse />;
   }
 
-  if (window.location.pathname === '/maeztro') {
+  if (pathname === '/maeztro') {
     return <Maeztro />;
+  }
+
+  const productKey = productPageKeys[pathname];
+  if (productKey) {
+    return <ProductDetailPage productKey={productKey} />;
   }
 
   return (
@@ -70,14 +86,14 @@ export default function App() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#2f6bff]/10 border border-[#2f6bff]/30 text-xs font-mono text-[#3b9dff] mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#3b9dff] animate-pulse" />
-                FLAGSHIP PRODUCT
+                PRODUTO DISPONÍVEL
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                MAEZTRO — Gestão Musical & Ensino de Alta Precisão
+                MAEZTRO Gestão — organização para professores de música
               </h2>
             </div>
             <p className="text-[#94a3b8] max-w-md text-sm sm:text-base">
-              A plataforma definitiva para conservatórios, escolas de música e professores independentes orquestrarem matrículas, finanças e pedagogia.
+              Uma aplicação para organizar alunos, aulas, horários e contatos interessados em um só ambiente.
             </p>
           </div>
 
@@ -89,10 +105,10 @@ export default function App() {
               <div className="lg:col-span-6 space-y-6">
                 <div className="space-y-3">
                   <h3 className="text-2xl font-bold text-white">
-                    Autonomia operacional para o ecossistema da educação musical
+                    A rotina de ensino musical, mais organizada
                   </h3>
                   <p className="text-sm text-[#94a3b8] leading-relaxed">
-                    Elimine planilhas desconexas e softwares engessados. O MAEZTRO integra controle de faltas, grade dinâmica de horários, emissão de cobranças automáticas e acompanhamento pedagógico detalhado do aluno.
+                    O MAEZTRO reúne informações de alunos, aulas, agenda e pessoas interessadas para apoiar a gestão diária de professores de música.
                   </p>
                 </div>
 
@@ -103,8 +119,8 @@ export default function App() {
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-white">Grade Horária Inteligente com Detecção de Conflitos</h4>
-                      <p className="text-xs text-[#94a3b8] mt-0.5">Alocação de salas, professores e alunos sem sobreposição de horários.</p>
+                      <h4 className="text-sm font-semibold text-white">Alunos e contatos interessados</h4>
+                      <p className="text-xs text-[#94a3b8] mt-0.5">Mantenha os cadastros e acompanhe pessoas em processo de matrícula.</p>
                     </div>
                   </div>
 
@@ -113,8 +129,8 @@ export default function App() {
                       <Zap className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-white">Cobrança e Mensalidades Automatizadas</h4>
-                      <p className="text-xs text-[#94a3b8] mt-0.5">Pix automático, régua de cobrança e baixa de inadimplência em tempo real.</p>
+                      <h4 className="text-sm font-semibold text-white">Agenda e aulas</h4>
+                      <p className="text-xs text-[#94a3b8] mt-0.5">Consulte horários e mantenha informações de aulas no mesmo ambiente.</p>
                     </div>
                   </div>
 
@@ -123,8 +139,8 @@ export default function App() {
                       <Activity className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-white">Diário de Bordo Pedagógico</h4>
-                      <p className="text-xs text-[#94a3b8] mt-0.5">Registro de repertório, evolução técnica de instrumentos e tarefas semanais.</p>
+                      <h4 className="text-sm font-semibold text-white">Acompanhamento da rotina</h4>
+                      <p className="text-xs text-[#94a3b8] mt-0.5">Acesse em um só lugar as informações que apoiam o trabalho do professor.</p>
                     </div>
                   </div>
                 </div>
@@ -139,7 +155,7 @@ export default function App() {
                     <span>Conhecer o MAEZTRO em Detalhes</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
-                  <span className="text-xs font-mono text-[#8891ab]">Live Production</span>
+                  <span className="text-xs font-mono text-[#8891ab]">Disponível</span>
                 </div>
               </div>
 
@@ -153,36 +169,33 @@ export default function App() {
                       <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
                       <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
                       <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
-                      <span className="ml-2 text-xs font-mono text-[#8891ab]">maeztro.app/console/dashboard</span>
+                      <span className="ml-2 text-xs font-mono text-[#8891ab]">MAEZTRO Gestão</span>
                     </div>
-                    <span className="text-[11px] font-mono text-[#10b981] bg-[#10b981]/10 px-2 py-0.5 rounded border border-[#10b981]/20">
-                      Sincronizado
+                    <span className="text-[11px] font-mono text-[#94a3b8] bg-white/[0.05] px-2 py-0.5 rounded border border-white/[0.1]">
+                      Prévia do produto
                     </span>
                   </div>
 
                   {/* Micro Dashboard Stats */}
                   <div className="grid grid-cols-3 gap-3">
                     <div className="p-3 rounded-lg bg-[#10152a] border border-white/[0.06]">
-                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Alunos Ativos</span>
-                      <p className="text-lg font-bold text-white mt-1">142</p>
-                      <span className="text-[10px] text-[#10b981]">+8% este mês</span>
+                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Alunos</span>
+                      <p className="text-sm font-bold text-white mt-2">Cadastro</p>
                     </div>
                     <div className="p-3 rounded-lg bg-[#10152a] border border-white/[0.06]">
-                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Retenção Anual</span>
-                      <p className="text-lg font-bold text-white mt-1">94.2%</p>
-                      <span className="text-[10px] text-[#3b9dff]">Nível Superior</span>
+                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Agenda</span>
+                      <p className="text-sm font-bold text-white mt-2">Horários</p>
                     </div>
                     <div className="p-3 rounded-lg bg-[#10152a] border border-white/[0.06]">
-                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Aulas Hoje</span>
-                      <p className="text-lg font-bold text-white mt-1">28</p>
-                      <span className="text-[10px] text-[#d2bbff]">3 salas ativas</span>
+                      <span className="text-[10px] font-mono text-[#8891ab] uppercase">Aulas</span>
+                      <p className="text-sm font-bold text-white mt-2">Informações</p>
                     </div>
                   </div>
 
                   {/* Class Schedule Mini-View */}
                   <div className="space-y-2">
                     <span className="text-[11px] font-mono uppercase text-[#8891ab] tracking-wider block">
-                      Grade Atual (Em Andamento)
+                      Áreas de gestão
                     </span>
 
                     <div className="space-y-2">
@@ -190,33 +203,33 @@ export default function App() {
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-6 rounded-full bg-[#2f6bff]" />
                           <div>
-                            <p className="font-semibold text-white">Piano Clássico — Avançado</p>
-                            <p className="text-[11px] text-[#94a3b8]">Prof. Arthur V. • Sala Acústica 1</p>
+                            <p className="font-semibold text-white">Alunos</p>
+                            <p className="text-[11px] text-[#94a3b8]">Cadastros e informações</p>
                           </div>
                         </div>
-                        <span className="font-mono text-[#3b9dff] text-[11px]">15:00 - 16:00</span>
+                        <span className="font-mono text-[#3b9dff] text-[11px]">Gestão</span>
                       </div>
 
                       <div className="p-2.5 rounded-lg bg-[#10152a] border border-white/[0.06] flex items-center justify-between text-xs opacity-90">
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-6 rounded-full bg-[#7b2ff7]" />
                           <div>
-                            <p className="font-semibold text-white">Violoncelo e Percepção Musical</p>
-                            <p className="text-[11px] text-[#94a3b8]">Profa. Mariana L. • Sala 3</p>
+                            <p className="font-semibold text-white">Aulas</p>
+                            <p className="text-[11px] text-[#94a3b8]">Rotina de ensino</p>
                           </div>
                         </div>
-                        <span className="font-mono text-[#94a3b8] text-[11px]">16:00 - 17:00</span>
+                        <span className="font-mono text-[#94a3b8] text-[11px]">Organização</span>
                       </div>
 
                       <div className="p-2.5 rounded-lg bg-[#10152a] border border-white/[0.06] flex items-center justify-between text-xs opacity-75">
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-6 rounded-full bg-white/20" />
                           <div>
-                            <p className="font-semibold text-white">Harmonia Funcional Aplicada</p>
-                            <p className="text-[11px] text-[#94a3b8]">Prof. Carlos D. • Auditório</p>
+                            <p className="font-semibold text-white">Interessados</p>
+                            <p className="text-[11px] text-[#94a3b8]">Acompanhamento de contatos</p>
                           </div>
                         </div>
-                        <span className="font-mono text-[#8891ab] text-[11px]">17:15 - 18:30</span>
+                        <span className="font-mono text-[#8891ab] text-[11px]">Acompanhamento</span>
                       </div>
                     </div>
                   </div>
@@ -244,114 +257,141 @@ export default function App() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           
-          {/* Card 1: AgendaVitta */}
+          {/* Card 1: Agenda Vitta */}
           <div className="rounded-2xl bg-[#10152a] border border-white/[0.08] hover:border-[#2f6bff]/40 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/25 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-ping" />
-                  EM PRODUÇÃO
+                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-white/[0.05] text-[#94a3b8] border border-white/[0.1] flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  NÃO COMERCIALIZADO
                 </span>
-                <span className="text-xs font-mono text-[#8891ab]">Saúde & Consultórios</span>
+                <span className="text-xs font-mono text-[#8891ab]">Projeto demonstrativo</span>
               </div>
               <h3 className="text-xl font-bold text-white group-hover:text-[#3b9dff] transition-colors">
-                AgendaVitta
+                Agenda Vitta
               </h3>
               <p className="text-sm text-[#94a3b8] leading-relaxed">
-                Agendamento inteligente, prontuário resumido e confirmação automática de consultas via WhatsApp para profissionais de saúde independentes.
+                Aplicação de agendamento criada para complementar sites odontológicos desenvolvidos por Robson Svicero (Agência de Sites). Não é comercializada como produto independente.
               </p>
 
               <ul className="text-xs text-[#94a3b8] space-y-2 pt-2 border-t border-white/[0.06]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#3b9dff]" />
-                  Zero no-shows com lembretes inteligentes
+                  Agenda de atendimentos
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#3b9dff]" />
-                  Prontuário rápido em menos de 4 cliques
+                  Painel para clínicas e profissionais
                 </li>
               </ul>
             </div>
 
-            {/* <div className="pt-6">
-              <span className="text-xs font-semibold text-[#3b9dff] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Conhecer módulo <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </div> */}
+            <a href="/agenda-vitta" className="inline-flex items-center gap-2 pt-6 text-xs font-semibold text-[#b6c9ff] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
+              Conhecer o projeto <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
-          {/* Card 2: GestFors Financeiro */}
+          {/* Card 2: ANKOR Gestão */}
           <div className="rounded-2xl bg-[#10152a] border border-white/[0.08] hover:border-[#7b2ff7]/40 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#7b2ff7]/10 text-[#d2bbff] border border-[#7b2ff7]/25 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#7b2ff7]" />
-                  BETA PRIVADO
+                  EM TESTES
                 </span>
-                <span className="text-xs font-mono text-[#8891ab]">Finanças Operacionais</span>
+                <span className="text-xs font-mono text-[#8891ab]">Gestão para MEIs</span>
               </div>
               <h3 className="text-xl font-bold text-white group-hover:text-[#d2bbff] transition-colors">
-                FluxoCore
+                ANKOR Gestão
               </h3>
               <p className="text-sm text-[#94a3b8] leading-relaxed">
-                Gestão de fluxo de caixa, conciliação bancária Open Finance e projeção de faturamento sem planilhas inchadas para prestadores de serviço e MEIs.
+                Organize clientes, contas a pagar e receber, propostas comerciais e contratos em um só lugar.
               </p>
 
               <ul className="text-xs text-[#94a3b8] space-y-2 pt-2 border-t border-white/[0.06]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#d2bbff]" />
-                  DRE instantânea sem jargão contábil
+                  Cadastro de clientes e histórico financeiro
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#d2bbff]" />
-                  Previsibilidade de capital de giro em 30 dias
+                  Propostas e contratos em PDF
                 </li>
               </ul>
             </div>
 
-            {/* <div className="pt-6">
-              <span className="text-xs font-semibold text-[#d2bbff] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Solicitar acesso antecipado <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </div> */}
+            <a href="/ankor-gestao" className="inline-flex items-center gap-2 pt-6 text-xs font-semibold text-[#d2bbff] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
+              Conhecer ANKOR Gestão <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
-          {/* Card 3: Hub de Integrações & APIs */}
+          {/* Card 3: CheckLead */}
           <div className="rounded-2xl bg-[#10152a] border border-white/[0.08] hover:border-[#3b9dff]/40 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-white/[0.05] text-[#94a3b8] border border-white/[0.1] flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-                  PIPELINE
+                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#7b2ff7]/10 text-[#d2bbff] border border-[#7b2ff7]/25 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7b2ff7]" />
+                  EM TESTES
                 </span>
-                <span className="text-xs font-mono text-[#8891ab]">Conectividade</span>
+                <span className="text-xs font-mono text-[#8891ab]">Gestão de leads</span>
               </div>
               <h3 className="text-xl font-bold text-white group-hover:text-[#3b9dff] transition-colors">
-                ConnectEdge
+                CheckLead
               </h3>
               <p className="text-sm text-[#94a3b8] leading-relaxed">
-                Webhooks resilientes e barramento de eventos integrando gateways de pagamento, emissão de NFe e mensageria em uma única esteira serverless.
+                Ajuda autônomos e MEIs a acompanhar oportunidades, identificar contatos sem retorno e organizar os próximos passos.
               </p>
 
               <ul className="text-xs text-[#94a3b8] space-y-2 pt-2 border-t border-white/[0.06]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#3b9dff]" />
-                  Retentativas inteligentes com backoff exponencial
+                  Acompanhamento de leads
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#3b9dff]" />
-                  Logs de auditoria criptográfica de ponta a ponta
+                  Alertas de follow-up
                 </li>
               </ul>
             </div>
 
-            {/* <div className="pt-6">
-              <span className="text-xs font-semibold text-[#3b9dff] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                Ver roadmap técnico <ChevronRight className="w-3.5 h-3.5" />
-              </span>
-            </div> */}
+            <a href="/checklead" className="inline-flex items-center gap-2 pt-6 text-xs font-semibold text-[#b6c9ff] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
+              Conhecer CheckLead <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {/* Card 4: Zelo */}
+          <div className="rounded-2xl bg-[#10152a] border border-white/[0.08] hover:border-[#7b2ff7]/40 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 group">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#7b2ff7]/10 text-[#d2bbff] border border-[#7b2ff7]/25 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7b2ff7]" />
+                  EM DESENVOLVIMENTO
+                </span>
+                <span className="text-xs font-mono text-[#8891ab]">Cuidados de saúde</span>
+              </div>
+              <h3 className="text-xl font-bold text-white group-hover:text-[#d2bbff] transition-colors">
+                Zelo
+              </h3>
+              <p className="text-sm text-[#94a3b8] leading-relaxed">
+                Ajuda filhos e cuidadores a administrar consultas e exames de pessoas idosas. Novas funcionalidades estão em implantação.
+              </p>
+
+              <ul className="text-xs text-[#94a3b8] space-y-2 pt-2 border-t border-white/[0.06]">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#d2bbff]" />
+                  Organização de consultas
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#d2bbff]" />
+                  Acompanhamento de exames
+                </li>
+              </ul>
+            </div>
+            <a href="/zelo" className="inline-flex items-center gap-2 pt-6 text-xs font-semibold text-[#d2bbff] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
+              Conhecer Zelo <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
         </div>

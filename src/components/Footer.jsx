@@ -9,9 +9,10 @@ const navigationLinks = [
 
 const productLinks = [
   { label: 'MAEZTRO Gestão', href: '/maeztro', status: 'ATIVO', tone: 'emerald' },
-  { label: 'AgendaVitta', href: '/#section3', status: 'EM BREVE', tone: 'violet' },
-  { label: 'Saúde Digital', href: '/#section3', status: 'BUILD', tone: 'slate' },
-  { label: 'Micro-SaaS para MEIs', href: '/#section3', status: 'BUILD', tone: 'slate' },
+  { label: 'Agenda Vitta', href: '/agenda-vitta', status: 'DEMONSTRATIVO', tone: 'slate' },
+  { label: 'ANKOR Gestão', href: '/ankor-gestao', status: 'EM TESTES', tone: 'violet' },
+  { label: 'CheckLead', href: '/checklead', status: 'EM TESTES', tone: 'violet' },
+  { label: 'Zelo', href: '/zelo', status: 'EM DESENVOLVIMENTO', tone: 'violet' },
 ]
 
 function ProductStatus({ status, tone }) {

@@ -1,5 +1,20 @@
 # React + Vite
 
+## Páginas dos produtos
+
+As páginas públicas dos produtos estão disponíveis em `/maeztro`, `/agenda-vitta`,
+`/ankor-gestao`, `/checklead` e `/zelo`. As páginas compartilham o layout em
+`src/pages/ProductDetailPage.jsx`.
+
+Os screenshots desktop/mobile são servidos de `public/assets`:
+
+- MAEZTRO: `MAEZTRO Gestão-desktop.png` e `MAEZTRO Gestão-mobile.png`
+- ANKOR Gestão: `AnkorGestão - desktop.png` e `AnkorGestão - mobile.png`
+- CheckLead: `CheckLeads - Desktop.png` e `CheckLeads - mobile.png`
+- Zelo: `Zelo - desktop.png` e `Zelo - mobile.png`
+
+Agenda Vitta ainda não tem screenshots; sua página usa mockups ilustrativos em CSS.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

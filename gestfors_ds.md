@@ -98,13 +98,13 @@ A tipografia unificada é a **DM Sans** para todas as instâncias de interface, 
   - Hover: Fundo `rgba(16, 21, 42, 0.95)`, borda reforçada `rgba(255, 255, 255, 0.25)`.
 
 ### 5.2 Badges & Status Chips
-- **Status Ativo / Produção:** Fundo `rgba(16, 185, 129, 0.10)`, texto `#10b981`, borda `rgba(16, 185, 129, 0.30)`, ponto pulsante com animação `ping`.
-- **Status Em Desenvolvimento:** Fundo `rgba(123, 47, 247, 0.10)`, texto `#d2bbff`, borda `rgba(123, 47, 247, 0.30)`.
-- **Status Pipeline / Pesquisa:** Fundo `rgba(255, 255, 255, 0.05)`, texto `#94a3b8`, borda `rgba(255, 255, 255, 0.10)`.
+- **Disponível / Produção (MAEZTRO):** Fundo `rgba(16, 185, 129, 0.10)`, texto `#10b981`, borda `rgba(16, 185, 129, 0.30)`, ponto pulsante com animação `ping`.
+- **Em testes ou desenvolvimento (ANKOR Gestão, CheckLead e Zelo):** Fundo `rgba(123, 47, 247, 0.10)`, texto `#d2bbff`, borda `rgba(123, 47, 247, 0.30)`.
+- **Demonstrativo, não comercializado (Agenda Vitta):** Fundo `rgba(255, 255, 255, 0.05)`, texto `#94a3b8`, borda `rgba(255, 255, 255, 0.10)`.
 
 ### 5.3 Arquitetura de Cartões
-- **Flagship Card (MAEZTRO):** Grid em 12 colunas dividido entre especificações de negócio e live mockup interativo (métrica de retenção, grade horária de aulas, alunos ativos).
-- **Secondary Product Cards (AgendaVitta, Saúde Digital, MEIs):** Formato vertical compacto com badge de status no topo, título, proposta de valor e micro-widget ilustrativo.
+- **Flagship Card (MAEZTRO Gestão):** Grid em 12 colunas com proposta de valor e áreas do produto (alunos, aulas, agenda e contatos interessados). Não exibir métricas ou resultados fictícios.
+- **Secondary Product Cards:** Formato vertical compacto com badge de status, título, proposta e áreas confirmadas: Agenda Vitta (agendamento demonstrativo para sites odontológicos da agência), ANKOR Gestão (clientes, financeiro, propostas e contratos para MEIs), CheckLead (gestão e acompanhamento de leads) e Zelo (organização familiar de consultas e exames para idosos; novas funcionalidades em implantação).
 
 ---
 
