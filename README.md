@@ -9,11 +9,11 @@ As páginas públicas dos produtos estão disponíveis em `/maeztro`, `/agenda-v
 Os screenshots desktop/mobile são servidos de `public/assets`:
 
 - MAEZTRO: `MAEZTRO Gestão-desktop.png` e `MAEZTRO Gestão-mobile.png`
+- Agenda Vitta — painel: `Agenda Vita - Painel consultorio - desktop.png` e `Agenda Vita - Painel consultorio - mobile.png`
+- Agenda Vitta — agendamento pelo site: `Agenda Vita - Tela de agendamento em site - desktop.png` e `Agenda Vita - Tela de agendamento em site - mobile.png`
 - ANKOR Gestão: `AnkorGestão - desktop.png` e `AnkorGestão - mobile.png`
 - CheckLead: `CheckLeads - Desktop.png` e `CheckLeads - mobile.png`
 - Zelo: `Zelo - desktop.png` e `Zelo - mobile.png`
-
-Agenda Vitta ainda não tem screenshots; sua página usa mockups ilustrativos em CSS.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

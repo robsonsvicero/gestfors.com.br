@@ -43,9 +43,9 @@ dedicated page for each application and view desktop and mobile product screens.
 
 - Product-specific source documentation and applications are available in
   their respective project folders.
-- Desktop and mobile screenshot pairs are present for MAEZTRO, ANKOR Gestão,
-  CheckLead, and Zelo.
-- Agenda Vitta screenshots have not yet been supplied.
+- Desktop and mobile screenshot pairs are present for all five products.
+- Agenda Vitta includes screenshots of the clinic dashboard and appointment
+  booking through a clinic's website.
 - No customer testimonials or outcome metrics were supplied.
 
 ## Product Principles

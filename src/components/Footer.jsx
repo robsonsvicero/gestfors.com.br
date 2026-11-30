@@ -31,7 +31,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1216px]">
         <div className="grid gap-12 lg:grid-cols-[1.65fr_0.7fr_1fr_1fr] lg:gap-16">
           <div className="max-w-[430px]">
-            <a href="/" className="flex w-[240px] items-center justify-center rounded-xl border border-white/[0.12] bg-[#141722] transition-colors hover:border-white/[0.22]" aria-label="GestFors - início">
+            <a href="/" className="flex w-[240px] items-center justify-center" aria-label="GestFors - início">
               <img src="/assets/logo_vertical.png" alt="GestFors" className="w-[220px]" />
             </a>
             <h2 className="mt-6 text-base font-semibold text-[#edf0ff]">GestFors Soluções Digitais</h2>

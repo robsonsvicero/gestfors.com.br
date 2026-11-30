@@ -16,7 +16,7 @@ export default function Header() {
       <div className="flex h-full items-center justify-between px-8">
         <a
           href="/"
-          className="flex w-[220px] items-center justify-center rounded-xl border border-white/[0.12] bg-[#141722] transition-colors hover:border-white/[0.22]"
+          className="flex w-[220px] items-center justify-center"
           aria-label="GestFors - início"
         >
           <img

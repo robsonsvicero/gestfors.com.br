@@ -102,8 +102,19 @@ const productPages = {
     headline: 'Agendamentos pensados para acompanhar sites de consultórios.',
     description:
       'Uma aplicação de agendamento criada para compor os sites odontológicos desenvolvidos por Robson Svicero (Agência de Sites).',
-    showcase: 'Uma prévia ilustrativa da Agenda Vitta',
-    mockup: true,
+    showcase: 'Por dentro da Agenda Vitta',
+    screens: [
+      {
+        title: 'Painel do consultório ou dentista',
+        desktopImage: 'Agenda Vita - Painel consultorio - desktop.png',
+        mobileImage: 'Agenda Vita - Painel consultorio - mobile.png',
+      },
+      {
+        title: 'Agendamento pelo site do consultório',
+        desktopImage: 'Agenda Vita - Tela de agendamento em site - desktop.png',
+        mobileImage: 'Agenda Vita - Tela de agendamento em site - mobile.png',
+      },
+    ],
     features: [
       {
         title: 'Agendamento de atendimentos',
@@ -119,7 +130,7 @@ const productPages = {
       },
     ],
     statusDescription:
-      'A Agenda Vitta não é comercializada como produto independente. As telas desta página são mockups ilustrativos; screenshots reais serão adicionados depois.',
+      'A Agenda Vitta não é comercializada como produto independente. As imagens mostram o painel do consultório e uma das formas de agendamento pelo site.',
   },
   ankor: {
     path: '/ankor-gestao',
@@ -244,87 +255,12 @@ function ProductStatus({ status, tone }) {
   )
 }
 
-function AgendaVittaMockup({ variant }) {
+function ScreenshotFigure({ product, screenshots, variant }) {
   const isMobile = variant === 'mobile'
-
-  if (isMobile) {
-    return (
-      <div className="min-h-[365px] bg-[#f7f9fc] p-4 text-[#24324a]">
-        <div className="flex items-center justify-between border-b border-[#e4e9f1] pb-3">
-          <span className="text-sm font-bold">Agenda Vitta</span>
-          <span className="h-7 w-7 rounded-full bg-[#e7efff]" />
-        </div>
-        <div className="mt-5">
-          <div className="h-3 w-24 rounded bg-[#cbd6e8]" />
-          <div className="mt-2 h-5 w-40 rounded bg-[#243d6a]/10" />
-        </div>
-        <div className="mt-6 space-y-3">
-          {['Horário', 'Atendimento', 'Horário'].map((label, index) => (
-            <div key={`${label}-${index}`} className="rounded-xl border border-[#e4e9f1] bg-white p-3">
-              <span className="text-[10px] font-medium text-[#74839b]">{label}</span>
-              <div className="mt-2 h-3 w-3/4 rounded bg-[#dbe3ef]" />
-              <div className="mt-2 h-2 w-1/2 rounded bg-[#edf1f7]" />
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 h-10 rounded-lg bg-[#2456a6]" />
-      </div>
-    )
-  }
-
-  return (
-    <div className="min-h-[340px] bg-[#f7f9fc] text-[#24324a]">
-      <div className="flex h-11 items-center gap-2 border-b border-[#e4e9f1] bg-white px-4">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#e47c75]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#e7bd66]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#68b987]" />
-        <span className="ml-3 text-[10px] font-medium text-[#75829a]">Agenda Vitta · Mockup ilustrativo</span>
-      </div>
-      <div className="grid min-h-[296px] grid-cols-[150px_1fr]">
-        <aside className="border-r border-[#e4e9f1] bg-white p-4">
-          <div className="h-5 w-24 rounded bg-[#dce5f2]" />
-          <div className="mt-7 space-y-4">
-            {['Agenda', 'Atendimentos', 'Configurações'].map((item, index) => (
-              <div key={item} className={`h-3 rounded ${index === 0 ? 'w-20 bg-[#8da9d1]' : 'w-24 bg-[#edf1f7]'}`} />
-            ))}
-          </div>
-        </aside>
-        <div className="p-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="h-3 w-20 rounded bg-[#cbd6e8]" />
-              <div className="mt-2 h-5 w-44 rounded bg-[#243d6a]/10" />
-            </div>
-            <div className="h-8 w-28 rounded-lg bg-[#2456a6]" />
-          </div>
-          <div className="mt-6 grid grid-cols-3 gap-3">
-            {['Agenda', 'Horários', 'Atendimentos'].map((label) => (
-              <div key={label} className="rounded-lg border border-[#e4e9f1] bg-white p-3">
-                <span className="text-[9px] text-[#75829a]">{label}</span>
-                <div className="mt-3 h-3 w-full rounded bg-[#dbe3ef]" />
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 space-y-2">
-            {[0, 1, 2].map((row) => (
-              <div key={row} className="flex items-center gap-4 rounded-lg border border-[#e4e9f1] bg-white px-3 py-3">
-                <div className="h-3 w-12 rounded bg-[#dbe3ef]" />
-                <div className="h-3 flex-1 rounded bg-[#edf1f7]" />
-                <div className="h-3 w-16 rounded bg-[#dbe3ef]" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ScreenshotFigure({ product, variant }) {
-  const isMobile = variant === 'mobile'
-  const image = isMobile ? product.mobileImage : product.desktopImage
+  const image = isMobile ? screenshots.mobileImage : screenshots.desktopImage
   const caption = isMobile ? 'Visualização mobile' : 'Visualização desktop'
   const Icon = isMobile ? Smartphone : Monitor
+  const context = screenshots.title ? `${screenshots.title} — ` : ''
 
   return (
     <figure className={isMobile ? 'mx-auto w-full max-w-[220px]' : 'min-w-0'}>
@@ -333,22 +269,20 @@ function ScreenshotFigure({ product, variant }) {
         {caption}
       </figcaption>
       <div className={`overflow-hidden border border-white/[0.12] bg-[#080d1b] shadow-[0_20px_44px_rgba(0,0,0,0.28)] ${isMobile ? 'rounded-[1.7rem] p-1.5' : 'rounded-xl'}`}>
-        {product.mockup ? (
-          <AgendaVittaMockup variant={variant} />
-        ) : (
-          <img
-            src={`/assets/${encodeURIComponent(image)}`}
-            alt={`${product.name} — ${caption.toLowerCase()}`}
-            className={`block h-auto w-full ${isMobile ? 'rounded-[1.25rem]' : ''}`}
-            loading="lazy"
-          />
-        )}
+        <img
+          src={`/assets/${encodeURIComponent(image)}`}
+          alt={`${product.name} — ${context}${caption.toLowerCase()}`}
+          className={`block h-auto w-full ${isMobile ? 'rounded-[1.25rem]' : ''}`}
+          loading="lazy"
+        />
       </div>
     </figure>
   )
 }
 
 function ProductScreens({ product }) {
+  const screenGroups = product.screens || [product]
+
   return (
     <section id="telas" className="scroll-mt-24 bg-[#0b0e18] px-5 py-16 sm:px-8 sm:py-20" aria-labelledby="screens-title">
       <div className="mx-auto max-w-[1120px]">
@@ -356,15 +290,21 @@ function ProductScreens({ product }) {
           <h2 id="screens-title" className="text-2xl font-bold tracking-[-0.03em] text-[#eef1fb] sm:text-3xl">
             {product.showcase}
           </h2>
-          {product.mockup && (
-            <p className="mt-3 text-sm leading-relaxed text-[#aeb9ce]">
-              Estas composições são provisórias e serão substituídas pelos screenshots reais.
-            </p>
-          )}
         </div>
-        <div className="grid items-end gap-8 xl:grid-cols-[minmax(0,1fr)_220px]">
-          <ScreenshotFigure product={product} variant="desktop" />
-          <ScreenshotFigure product={product} variant="mobile" />
+        <div className="space-y-12">
+          {screenGroups.map((screenshots) => (
+            <div key={screenshots.title || product.name}>
+              {screenshots.title && (
+                <h3 className="mb-5 text-lg font-semibold text-[#d8e1f4]">
+                  {screenshots.title}
+                </h3>
+              )}
+              <div className="grid items-end gap-8 xl:grid-cols-[minmax(0,1fr)_220px]">
+                <ScreenshotFigure product={product} screenshots={screenshots} variant="desktop" />
+                <ScreenshotFigure product={product} screenshots={screenshots} variant="mobile" />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
