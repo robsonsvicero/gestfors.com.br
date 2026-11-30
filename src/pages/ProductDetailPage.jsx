@@ -28,6 +28,7 @@ const productPages = {
     headline: 'Mais clareza para cuidar das aulas e da gestão.',
     description:
       'Organize alunos, horários, mensalidades e informações da rotina profissional em um só lugar.',
+    bannerImage: 'banner_maeztro.webp',
     showcase: 'Uma visão da rotina de ensino',
     desktopImage: 'MAEZTRO Gestão-desktop.png',
     mobileImage: 'MAEZTRO Gestão-mobile.png',
@@ -102,6 +103,7 @@ const productPages = {
     headline: 'Agendamentos pensados para acompanhar sites de consultórios.',
     description:
       'Uma aplicação de agendamento criada para compor os sites odontológicos desenvolvidos por Robson Svicero (Agência de Sites).',
+    bannerImage: 'banner_vitta.webp',
     showcase: 'Por dentro da Agenda Vitta',
     screens: [
       {
@@ -141,6 +143,7 @@ const productPages = {
     headline: 'Clientes, contas e documentos comerciais em ordem.',
     description:
       'Uma ferramenta de gestão para MEIs organizarem clientes, movimentações financeiras, propostas e contratos.',
+    bannerImage: 'banner_ankor.webp',
     showcase: 'Conheça as telas do ANKOR Gestão',
     desktopImage: 'AnkorGestão - desktop.png',
     mobileImage: 'AnkorGestão - mobile.png',
@@ -176,6 +179,7 @@ const productPages = {
     headline: 'Enxergue quais oportunidades precisam de acompanhamento.',
     description:
       'Uma ferramenta de gestão e recuperação de leads que ajuda a organizar contatos, interações e próximos passos.',
+    bannerImage: 'banner_checklead.webp',
     showcase: 'Conheça as telas do CheckLead',
     desktopImage: 'CheckLeads - Desktop.png',
     mobileImage: 'CheckLeads - mobile.png',
@@ -211,6 +215,7 @@ const productPages = {
     headline: 'Mais organização para acompanhar os cuidados de quem você ama.',
     description:
       'Ajuda filhos e cuidadores a administrar consultas e exames de pessoas idosas e acompanhar informações importantes da rotina de saúde.',
+    bannerImage: 'banner_zelo.webp',
     showcase: 'Conheça as telas do Zelo',
     desktopImage: 'Zelo - desktop.png',
     mobileImage: 'Zelo - mobile.png',
@@ -416,32 +421,41 @@ export default function ProductDetailPage({ productKey }) {
       <main>
         <section className="relative overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
           <div className="pointer-events-none absolute right-[-140px] top-[-200px] h-[540px] w-[540px] rounded-full bg-[#2f6bff]/10 blur-[130px]" />
-          <div className="relative mx-auto max-w-[1000px]">
+          <div className="relative mx-auto max-w-[1120px]">
             <a href="/#section3" className="inline-flex items-center gap-2 text-sm text-[#aeb9ce] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
               <ArrowLeft className="h-4 w-4" />Voltar aos produtos
             </a>
-            <div className="mt-10 max-w-[760px]">
-              <ProductStatus status={product.status} tone={product.statusTone} />
-              <p className="mt-5 text-sm font-medium text-[#b6c9ff]">{product.audience}</p>
-              <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-[#f2f4ff] sm:text-6xl">
-                {product.name}
-              </h1>
-              <h2 className="mt-5 max-w-[680px] text-xl font-semibold leading-snug text-[#d8e1f4] sm:text-2xl">
-                {product.headline}
-              </h2>
-              <p className="mt-5 max-w-[660px] text-base leading-relaxed text-[#aeb9ce]">
-                {product.description}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#telas" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#329dff] to-[#6734f5] px-5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(47,107,255,0.28)] transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b5c4ff]">
-                  Ver telas do produto<ArrowRight className="h-4 w-4" />
-                </a>
-                {product.trialUrl && (
-                  <a href={product.trialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#101426] px-5 text-sm font-semibold text-[#e4e9f7] transition-colors hover:border-[#3d7dff]/60 hover:bg-[#141d32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d7dff]">
-                    Teste gratuito por 14 dias<ArrowRight className="h-4 w-4" />
+            <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+              <div className="max-w-[760px]">
+                <ProductStatus status={product.status} tone={product.statusTone} />
+                <p className="mt-5 text-sm font-medium text-[#b6c9ff]">{product.audience}</p>
+                <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-[#f2f4ff] sm:text-6xl">
+                  {product.name}
+                </h1>
+                <h2 className="mt-5 max-w-[680px] text-xl font-semibold leading-snug text-[#d8e1f4] sm:text-2xl">
+                  {product.headline}
+                </h2>
+                <p className="mt-5 max-w-[660px] text-base leading-relaxed text-[#aeb9ce]">
+                  {product.description}
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href="#telas" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#329dff] to-[#6734f5] px-5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(47,107,255,0.28)] transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b5c4ff]">
+                    Ver telas do produto<ArrowRight className="h-4 w-4" />
                   </a>
-                )}
+                  {product.trialUrl && (
+                    <a href={product.trialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/[0.12] bg-[#101426] px-5 text-sm font-semibold text-[#e4e9f7] transition-colors hover:border-[#3d7dff]/60 hover:bg-[#141d32] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3d7dff]">
+                      Teste gratuito por 14 dias<ArrowRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
               </div>
+              <figure className="overflow-hidden rounded-xl border border-white/[0.12] bg-[#101426]">
+                <img
+                  src={`/assets/${product.bannerImage}`}
+                  alt={`${product.name} em telas de desktop e celular`}
+                  className="block h-auto w-full"
+                />
+              </figure>
             </div>
           </div>
         </section>

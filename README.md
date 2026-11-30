@@ -16,6 +16,10 @@ Os screenshots desktop/mobile são servidos de `public/assets`:
 - CheckLead: `CheckLeads - Desktop.png` e `CheckLeads - mobile.png`
 - Zelo: `Zelo - desktop.png` e `Zelo - mobile.png`
 
+Os banners usados nos heróis das páginas são `banner_maeztro.webp`,
+`banner_vitta.webp`, `banner_ankor.webp`, `banner_checklead.webp` e
+`banner_zelo.webp`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

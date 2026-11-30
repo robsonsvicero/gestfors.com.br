@@ -21,7 +21,7 @@ whether it is available, in testing, or in development.
 
 The site is a Portuguese-language product portfolio. Visitors can browse the
 catalog at `/produtos`, use the header submenu to open a product page, and view
-desktop and mobile product screens.
+desktop and mobile product screens with a product-specific hero banner.
 
 ## Capabilities and Constraints
 
@@ -45,6 +45,7 @@ desktop and mobile product screens.
 - Product-specific source documentation and applications are available in
   their respective project folders.
 - Desktop and mobile screenshot pairs are present for all five products.
+- Hero banner images are present for all five products in `public/assets`.
 - Agenda Vitta includes screenshots of the clinic dashboard and appointment
   booking through a clinic's website.
 - No customer testimonials or outcome metrics were supplied.
