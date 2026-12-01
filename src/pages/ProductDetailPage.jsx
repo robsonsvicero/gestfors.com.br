@@ -180,6 +180,7 @@ const productPages = {
     description:
       'Uma ferramenta de gestão e recuperação de leads que ajuda a organizar contatos, interações e próximos passos.',
     bannerImage: 'banner_checklead.webp',
+    heroOverlay: 'subtle',
     showcase: 'Conheça as telas do CheckLead',
     desktopImage: 'CheckLeads - Desktop.png',
     mobileImage: 'CheckLeads - mobile.png',
@@ -420,13 +421,26 @@ export default function ProductDetailPage({ productKey }) {
       <Header />
       <main>
         <section className="relative overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
+          <img
+            src={`/assets/${product.bannerImage}`}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            className={`pointer-events-none absolute inset-0 ${
+              product.heroOverlay === 'subtle'
+                ? 'bg-[#070a14]/35 lg:bg-gradient-to-r lg:from-[#070a14]/50 lg:via-[#070a14]/30 lg:to-[#070a14]/5'
+                : 'bg-[#070a14]/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#070a14]/95 lg:via-[#070a14]/75 lg:to-[#070a14]/10'
+            }`}
+          />
           <div className="pointer-events-none absolute right-[-140px] top-[-200px] h-[540px] w-[540px] rounded-full bg-[#2f6bff]/10 blur-[130px]" />
-          <div className="relative mx-auto max-w-[1120px]">
+          <div className="relative z-10 mx-auto max-w-[1120px]">
             <a href="/#section3" className="inline-flex items-center gap-2 text-sm text-[#aeb9ce] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3d7dff]">
               <ArrowLeft className="h-4 w-4" />Voltar aos produtos
             </a>
-            <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-              <div className="max-w-[760px]">
+            <div className="mt-10 grid grid-cols-1 items-center gap-10">
+              <div className="max-w-[680px]">
                 <ProductStatus status={product.status} tone={product.statusTone} />
                 <p className="mt-5 text-sm font-medium text-[#b6c9ff]">{product.audience}</p>
                 <h1 className="mt-3 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-[#f2f4ff] sm:text-6xl">
@@ -449,13 +463,6 @@ export default function ProductDetailPage({ productKey }) {
                   )}
                 </div>
               </div>
-              <figure className="overflow-hidden rounded-xl border border-white/[0.12] bg-[#101426]">
-                <img
-                  src={`/assets/${product.bannerImage}`}
-                  alt={`${product.name} em telas de desktop e celular`}
-                  className="block h-auto w-full"
-                />
-              </figure>
             </div>
           </div>
         </section>
